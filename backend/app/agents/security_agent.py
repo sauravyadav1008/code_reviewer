@@ -40,6 +40,6 @@ Severity levels:
 - high: Serious security issue requiring immediate attention
 - medium: Moderate security concern
 - low: Minor security improvement
-- info: Security best practice suggestion
+- info: Best practices and minor improvements
 
 Be specific about the vulnerability and provide remediation steps."""

@@ -17,56 +17,71 @@ export default function Home() {
 
   const features = [
     {
-      icon: <Code2 className="h-6 w-6" />,
+      icon: <Code2 className="h-5 w-5" />,
       title: 'Architectural Analysis',
       description: 'Sophisticated evaluation of code structure, design patterns, and systemic logic.'
     },
     {
-      icon: <Shield className="h-6 w-6" />,
+      icon: <Shield className="h-5 w-5" />,
       title: 'Security Assurance',
       description: 'Rigorous detection of vulnerabilities and adherence to security best practices.'
     },
     {
-      icon: <Zap className="h-6 w-6" />,
+      icon: <Zap className="h-5 w-5" />,
       title: 'Performance Insight',
       description: 'Precise identification of bottlenecks and elegant optimization strategies.'
     }
   ]
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden">
-      {/* Decorative background elements - Removed blurs for performance */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-accent/[0.02] pointer-events-none"></div>
-      <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] bg-accent/5 rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-[10%] left-[-5%] w-[30%] h-[30%] bg-accent/3 rounded-full pointer-events-none"></div>
-      
-      <main className="flex-grow flex items-center justify-center relative z-10">
-        <div className="container mx-auto px-6">
+    <div className="min-h-screen flex flex-col relative overflow-hidden bg-background">
+      <main className="flex-grow flex items-center justify-center relative z-10 py-20">
+        <div className="container mx-auto px-6 max-w-6xl">
           {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-medium tracking-wider uppercase mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-              <Github className="h-3 w-3" />
-              <span>AI-Driven Review Engine</span>
+          <div className="text-center mb-16 animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-secondary/50 border border-border/50 text-muted-foreground text-[10px] font-bold tracking-[0.2em] uppercase mb-10 shadow-sm transition-all hover:border-accent/30">
+              <Github className="h-3.5 w-3.5" />
+              <span>The Gold Standard in AI Review</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-serif mb-8 tracking-tight leading-tight animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-200">
-              CodeReviewX
+            
+            <h1 className="text-6xl md:text-8xl font-serif mb-8 tracking-tighter leading-[1.1] text-foreground">
+              Lumina<span className="text-accent italic">Review</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-sans leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
-              Refined code review for the discerning developer.
+            
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-sans font-light leading-relaxed tracking-wide mb-12">
+              Elevating the art of code quality through sophisticated AI-driven architectural analysis.
             </p>
-          </div>
 
-          {/* Upload Section */}
-          <div className="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-accent/5 rounded-lg opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-              <div className="relative">
+            {/* Upload Section */}
+            <div className="max-w-xl mx-auto relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent/10 to-transparent rounded-sm blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+              <div className="relative bg-card/40 backdrop-blur-sm border border-border/50 p-1 shadow-premium">
                 <RepoUploader onRepoUploaded={handleRepoUploaded} />
               </div>
             </div>
           </div>
+
+          {/* Features Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24 border-t border-border/40 pt-16">
+            {features.map((feature, idx) => (
+              <div 
+                key={idx} 
+                className="group p-6 rounded-sm border border-transparent hover:border-border/60 hover:bg-secondary/20 transition-all duration-500 animate-fade-in"
+                style={{ animationDelay: `${(idx + 1) * 200}ms` }}
+              >
+                <div className="w-10 h-10 rounded-sm bg-secondary flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-500 shadow-sm">
+                  {feature.icon}
+                </div>
+                <h3 className="text-lg font-serif font-bold mb-3 tracking-tight group-hover:text-accent transition-colors">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground font-light leading-relaxed">{feature.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </main>
+
+      {/* Subtle bottom gradient */}
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent opacity-50"></div>
     </div>
   )
 }

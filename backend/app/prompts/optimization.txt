@@ -50,12 +50,21 @@ Concurrency:
 - Lock contention
 - Missing async/await
 
+Category Selection (Use these specific names):
+- Algorithm Optimization: For O(n²) or worse algorithms, sorting, and searching
+- Resource & Memory Usage: For leaks, excessive allocations, and data structures
+- I/O Efficiency: For blocking I/O, repeated reads, and uncompressed transfers
+- Concurrency & Parallelism: For sequential ops, thread safety, and async/await
+- Database Performance: For N+1 queries, missing indexes, and large result sets
+- Caching Strategy: For expensive computations and repeated data loading
+- Coding Best Practices: For performance-related best practices and minor optimizations
+
 Severity Levels:
 - critical: Severe performance issue causing system failure or unusability
 - high: Significant performance degradation affecting users
 - medium: Noticeable slowdown, should be optimized
 - low: Minor optimization opportunity
-- info: Performance best practice suggestion
+- info: Best practices and minor improvements
 
 Always provide:
 1. Clear explanation of the performance issue

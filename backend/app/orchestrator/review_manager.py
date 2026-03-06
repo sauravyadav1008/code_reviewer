@@ -35,6 +35,44 @@ class ReviewSession:
 class ReviewManager:
     """Orchestrates the review process across multiple agents"""
     
+    # Category normalization map to improve naming clarity and remove duplicates
+    CATEGORY_MAP = {
+        # Code Quality & Maintainability
+        "Code Smell": "Code Quality Issues",
+        "Code Quality": "Code Quality Issues",
+        "Code Quality Issues": "Code Quality Issues",
+        "Code Readability": "Readability & Maintainability",
+        "Maintainability": "Readability & Maintainability",
+        
+        # Best Practices & Improvements
+        "best practice": "Coding Best Practices",
+        "Best Practice": "Coding Best Practices",
+        "Best Practices": "Coding Best Practices",
+        "Coding Best Practices": "Coding Best Practices",
+        "security best practice recommendation": "Security Improvements",
+        "Security Recommendations": "Security Improvements",
+        "Security Improvements": "Security Improvements",
+        
+        # Security Risks
+        "SQL Injection": "SQL Injection Vulnerability",
+        "Hardcoded Secrets": "Exposed Secrets in Code",
+        "Insecure Cryptography": "Weak Encryption Usage",
+        "Security Vulnerability": "Security Vulnerabilities",
+        "Security Vulnerabilities": "Security Vulnerabilities",
+        "Sensitive Data Exposure": "Exposed Secrets in Code",
+        "Data Security": "Exposed Secrets in Code",
+        "Authentication/Authorization": "Access Control Issues",
+        "Access Control": "Access Control Issues",
+        "Injection Vulnerability": "Security Vulnerabilities",
+        
+        # Logic & Performance
+        "Bug/Logic Error": "Functional Logic & Bugs",
+        "Logic & Bugs": "Functional Logic & Bugs",
+        "Memory Efficiency": "Resource & Memory Usage",
+        "Memory Management": "Resource & Memory Usage",
+        "Concurrency/Parallelism": "Concurrency & Parallelism",
+    }
+    
     def __init__(self):
         self.agents = [
             CodeAnalyzerAgent(),
@@ -391,11 +429,17 @@ class ReviewManager:
         for finding in findings:
             severity_counts[finding.severity] = severity_counts.get(finding.severity, 0) + 1
             
+            # Apply category normalization
+            category = self.CATEGORY_MAP.get(finding.category, finding.category)
+            # Ensure title case for any remaining categories
+            if category and category.islower():
+                category = category.title()
+
             review_findings.append(ReviewFinding(
                 id=str(uuid.uuid4())[:8],
                 agent_name=finding.agent_name,
                 severity=finding.severity,
-                category=finding.category,
+                category=category,
                 title=finding.title,
                 description=finding.description,
                 file_path=finding.file_path,

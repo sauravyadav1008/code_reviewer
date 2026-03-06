@@ -19,6 +19,7 @@ export default function Review() {
   const { status, progress, message, error: statusError } = useReviewStatus(reviewId!)
   const [results, setResults] = useState<ReviewResponse | null>(null)
   const [selectedFile, setSelectedFile] = useState<string | null>(null)
+  const [activeTab, setActiveTab] = useState<string>('findings')
   const [fileContent, setFileContent] = useState<string>('')
   const [fileTree, setFileTree] = useState<FileNode[]>([])
   const [selectedFindingIds, setSelectedFindingIds] = useState<string[]>([])
@@ -59,6 +60,7 @@ export default function Review() {
   const handleFileSelect = async (path: string) => {
     if (!results) return
     setSelectedFile(path)
+    setActiveTab('code')
     try {
       const { content } = await getFileContent(results.repo_id, path)
       setFileContent(content)
@@ -70,6 +72,7 @@ export default function Review() {
 
   const handleFindingClick = (finding: ReviewFinding) => {
     setSelectedFile(finding.file_path)
+    setActiveTab('code')
   }
 
   const handleToggleFinding = (id: string) => {
@@ -141,32 +144,32 @@ export default function Review() {
   // Show loading state
   if (status === 'pending' || status === 'processing') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6">
-        <div className="max-w-md w-full text-center space-y-8 animate-in fade-in duration-1000">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-background">
+        <div className="max-w-md w-full text-center space-y-12 animate-fade-in">
           <div className="flex justify-center">
             <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-accent/10"></div>
-              <div className="relative bg-card p-6 rounded-full shadow-xl border border-border">
-                <Loader2 className="h-12 w-12 animate-spin text-accent" />
+              <div className="absolute inset-0 rounded-sm bg-accent/5 blur-xl"></div>
+              <div className="relative bg-card p-8 rounded-sm shadow-premium border border-border/40">
+                <Loader2 className="h-10 w-10 animate-spin text-accent stroke-[1.5px]" />
               </div>
             </div>
           </div>
           <div className="space-y-4">
-            <h1 className="text-3xl font-serif tracking-tight">Analyzing Codebase</h1>
-            <p className="text-muted-foreground font-sans max-w-sm mx-auto">
-              Our autonomous agents are meticulously evaluating your code for architectural integrity and security.
+            <h1 className="text-4xl font-serif tracking-tight text-foreground">Analyzing Integrity</h1>
+            <p className="text-muted-foreground font-sans font-light leading-relaxed max-w-sm mx-auto">
+              Our autonomous agents are meticulously evaluating your architectural patterns and systemic logic.
             </p>
           </div>
-          <div className="space-y-3">
-            <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
+          <div className="space-y-4">
+            <div className="h-0.5 w-full bg-secondary rounded-full overflow-hidden">
               <div 
                 className="h-full bg-accent transition-all duration-700 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="flex justify-between text-xs font-medium tracking-widest uppercase text-muted-foreground">
+            <div className="flex justify-between text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">
               <span className="truncate max-w-[250px]">{message || "Analysis in progress"}</span>
-              <span>{progress}%</span>
+              <span className="text-accent">{progress}%</span>
             </div>
           </div>
         </div>
@@ -201,56 +204,56 @@ export default function Review() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden">
-      {/* Subtle decorative background - Removed blurs for performance */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/3 rounded-full pointer-events-none -mr-48 -mt-48"></div>
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-accent/2 rounded-full pointer-events-none -ml-24 -mb-24"></div>
-      
+    <div className="min-h-screen flex flex-col relative overflow-hidden bg-background">
       {/* Refined Header */}
-      <header className="border-b border-border/60 bg-background/80 sticky top-0 z-50 relative">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-6">
+      <header className="border-b border-border/40 bg-background/60 backdrop-blur-md sticky top-0 z-50 relative">
+        <div className="absolute inset-x-0 bottom-[-1px] h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
+        <div className="container mx-auto px-8 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-8">
             <Link to="/">
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-secondary">
-                <ArrowLeft className="h-5 w-5" />
+              <Button variant="ghost" size="icon" className="rounded-sm hover:bg-secondary w-9 h-9">
+                <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>
-            <div className="h-8 w-[1px] bg-border/60 hidden sm:block"></div>
+            <div className="h-6 w-[1px] bg-border/40 hidden sm:block"></div>
             <div>
-              <h1 className="text-xl font-serif font-bold tracking-tight">Code Intelligence Report</h1>
-              <p className="text-xs font-sans text-muted-foreground tracking-wider uppercase mt-0.5">ID: {reviewId?.substring(0, 8)}</p>
+              <h1 className="text-xl font-serif font-bold tracking-tight text-foreground flex items-center gap-2">
+                Intelligence Report
+                <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-accent bg-accent/10 px-2 py-0.5 rounded-sm">Verified</span>
+              </h1>
+              <p className="text-[9px] font-sans font-bold text-muted-foreground tracking-[0.2em] uppercase mt-1">Ref: {reviewId?.substring(0, 8)}</p>
             </div>
           </div>
           
           {results && (
-            <div className="flex items-center gap-8">
-              <div className="hidden md:flex items-center gap-6">
+            <div className="flex items-center gap-10">
+              <div className="hidden md:flex items-center gap-10">
                 <div className="text-center">
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-0.5">Findings</p>
-                  <p className="font-serif font-bold text-lg leading-none">{results.total_findings}</p>
+                  <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-[0.2em] mb-1">Total Observations</p>
+                  <p className="font-serif font-bold text-2xl leading-none text-foreground">{results.total_findings}</p>
                 </div>
-                <div className="h-8 w-[1px] bg-border/60"></div>
-                <div className="flex gap-3">
+                <div className="h-10 w-[1px] bg-border/40"></div>
+                <div className="flex gap-4">
                   {results.severity_counts.critical > 0 && (
                     <div className="flex flex-col items-center">
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Critical</span>
-                      <div className="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-xs font-bold border border-red-100">
+                      <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-[0.2em] mb-1.5">Critical</span>
+                      <div className="px-3 py-1 rounded-sm bg-red-500/10 text-red-600 text-[10px] font-bold border border-red-500/20 shadow-sm">
                         {results.severity_counts.critical}
                       </div>
                     </div>
                   )}
                   {results.severity_counts.high > 0 && (
                     <div className="flex flex-col items-center">
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">High</span>
-                      <div className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 text-xs font-bold border border-orange-100">
+                      <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-[0.2em] mb-1.5">High</span>
+                      <div className="px-3 py-1 rounded-sm bg-accent/10 text-accent text-[10px] font-bold border border-accent/20 shadow-sm">
                         {results.severity_counts.high}
                       </div>
                     </div>
                   )}
                 </div>
               </div>
-              <Button size="sm" className="bg-primary text-primary-foreground shadow-sm px-4">
-                Export PDF
+              <Button size="sm" className="bg-primary text-primary-foreground shadow-premium px-6 h-9 rounded-sm font-semibold text-xs tracking-wide">
+                Export Analysis
               </Button>
             </div>
           )}
@@ -298,7 +301,7 @@ export default function Review() {
 
             {/* Main Content Area */}
             <div className="lg:col-span-9">
-              <Tabs defaultValue="findings" className="w-full">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex items-center justify-between mb-6 border-b border-border/40 pb-px">
                   <TabsList className="bg-transparent h-auto p-0 gap-8 rounded-none border-b-0">
                     <TabsTrigger 
@@ -328,7 +331,7 @@ export default function Review() {
                 <TabsContent value="findings" className="mt-0 focus-visible:outline-none">
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-2xl font-serif italic text-muted-foreground">Architectural observations</h3>
+                      <h3 className="text-2xl font-serif italic text-muted-foreground">Review Findings</h3>
                       <div className="flex gap-2">
                         <Button variant="outline" size="sm" className="text-xs h-8">All Agents</Button>
                         <Button variant="outline" size="sm" className="text-xs h-8">All Severities</Button>

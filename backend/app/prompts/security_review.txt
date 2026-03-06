@@ -25,12 +25,21 @@ Key Vulnerability Categories:
 - XML External Entity (XXE): Processing untrusted XML
 - Broken Access Control: Missing or improper authorization checks
 
+Category Selection (Use these specific names):
+- Security Vulnerabilities: For OWASP-aligned vulnerabilities (SQLi, XSS, RCE, Injection)
+- Security Improvements: For defense-in-depth and secondary security hardening
+- Exposed Secrets in Code: For hardcoded keys, passwords, and tokens
+- Weak Encryption Usage: For MD5, SHA1, and insecure crypto patterns
+- Access Control Issues: For broken authorization and session management
+- SQL Injection Vulnerability: Specific for SQL injection flaws
+- Coding Best Practices: For general security-related best practices
+
 Severity Levels:
 - critical: Actively exploitable with severe impact (data breach, RCE)
 - high: Serious vulnerability requiring immediate attention
 - medium: Moderate risk, should be addressed soon
 - low: Low risk, defense-in-depth improvement
-- info: Security best practice recommendation
+- info: Best practices and minor improvements
 
 Always provide:
 1. Clear description of the vulnerability

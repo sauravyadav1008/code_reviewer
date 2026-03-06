@@ -125,7 +125,7 @@ class BaseAgent(ABC):
             findings.append(AgentFinding(
                 agent_name=self.name,
                 severity=f.get("severity", "info"),
-                category=f.get("category", "general"),
+                category=f.get("category", "General"),
                 title=f.get("title", "Untitled"),
                 description=f.get("description", ""),
                 file_path=chunk.file_path,

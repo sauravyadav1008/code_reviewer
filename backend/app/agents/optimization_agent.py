@@ -35,6 +35,13 @@ Focus on:
 - Inefficient string concatenation
 - Unnecessary object creation in loops
 
+Severity levels:
+- critical: Severe performance issue causing system failure or unusability
+- high: Significant performance degradation affecting users
+- medium: Noticeable slowdown, should be optimized
+- low: Minor optimization opportunity
+- info: Best practices and minor improvements
+
 Provide:
 - Clear explanation of the performance issue
 - Estimated impact (if possible)
