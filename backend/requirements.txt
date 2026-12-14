@@ -4,6 +4,9 @@ pydantic==2.5.3
 pydantic-settings==2.1.0
 python-multipart==0.0.6
 httpx==0.26.0
+groq>=0.15.0
+numpy<2.0.0
+huggingface-hub<0.25.0
 chromadb==0.4.22
 langchain==0.1.4
 langchain-community==0.0.16

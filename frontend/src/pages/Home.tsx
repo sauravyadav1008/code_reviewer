@@ -12,6 +12,7 @@ export default function Home() {
       navigate(`/review/${review_id}`)
     } catch (error) {
       console.error('Failed to start review:', error)
+      throw error
     }
   }
 

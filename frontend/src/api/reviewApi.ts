@@ -1,7 +1,8 @@
 import axios from 'axios'
 import type { ReviewResponse, ReviewStatus, RepoInfo, FileNode, PatchResponse } from '@/types/review'
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/+$/, '')
+const API_BASE = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`
 
 const api = axios.create({
   baseURL: API_BASE,
@@ -15,8 +16,13 @@ export async function uploadGitHubRepo(url: string): Promise<RepoInfo> {
   return response.data
 }
 
+export async function loadSampleRepo(): Promise<RepoInfo> {
+  const response = await api.post<RepoInfo>('/repo/sample')
+  return response.data
+}
+
 export async function startReview(repoId: string): Promise<{ review_id: string }> {
-  const response = await api.post<{ review_id: string }>('/review/', { repo_id: repoId })
+  const response = await api.post<{ review_id: string }>('/review', { repo_id: repoId })
   return response.data
 }
 

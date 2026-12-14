@@ -19,6 +19,18 @@ async def upload_github_repo(repo_input: RepoInput):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.post("/repo/sample", response_model=RepoInfo)
+async def load_sample_repo():
+    """Load pre-built sample buggy code for one-click demo"""
+    try:
+        import asyncio
+        repo_info = await asyncio.to_thread(github_loader.load_sample_repo)
+        return repo_info
+    except Exception as e:
+        logger.error(f"Failed to load sample repo: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @router.post("/repo/upload")
 async def upload_files(files: list[UploadFile] = File(...)):
     """Upload local files for review"""

@@ -144,9 +144,126 @@ class GitHubLoader:
         """Get the original URL for a cloned repository"""
         if repo_id not in self._repos:
             raise ValueError(f"Repository {repo_id} not found")
-            
-        repo = Repo(self._repos[repo_id])
+
+        repo_dir = self._repos[repo_id]
+        if not (repo_dir / ".git").exists():
+            return "sample://buggy-code-demo"
+
+        repo = Repo(repo_dir)
         return repo.remotes.origin.url
+
+    def load_sample_repo(self) -> RepoInfo:
+        """Create a sample buggy codebase for one-click multi-agent review demos"""
+        repo_id = str(uuid.uuid4())[:8]
+        target_dir = self.clone_dir / repo_id
+        sample_dir = target_dir / "sample_app"
+        sample_dir.mkdir(parents=True, exist_ok=True)
+
+        sample_files = {
+            "user_service.py": '''import hashlib
+import sqlite3
+
+# Hardcoded secret credential
+API_SECRET_KEY = "sk_live_sample_hardcoded_secret_12345"
+
+
+def get_user_by_username(db_path: str, username: str):
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    # SQL Injection vulnerability
+    query = f"SELECT id, username, email FROM users WHERE username = '{username}'"
+    cursor.execute(query)
+    return cursor.fetchone()
+
+
+def hash_password(password: str) -> str:
+    # Weak cryptographic hash without salt
+    return hashlib.md5(password.encode()).hexdigest()
+
+
+def find_duplicate_emails(users: list) -> list:
+    duplicates = []
+    # O(n^2) nested loop bottleneck
+    for i in range(len(users)):
+        for j in range(i + 1, len(users)):
+            if users[i]["email"] == users[j]["email"]:
+                duplicates.append(users[i]["email"])
+    return duplicates
+
+
+def write_audit_log(log_path: str, entry: str):
+    # Unclosed file handle and swallowed exception
+    try:
+        f = open(log_path, "a")
+        f.write(entry + "\\n")
+    except:
+        pass
+''',
+            "order_processor.py": '''def add_to_cart(item: dict, cart: list = []):
+    # Mutable default argument bug
+    cart.append(item)
+    return cart
+
+
+def calculate_average_price(items: list) -> float:
+    total = 0
+    for item in items:
+        total += item["price"]
+    # ZeroDivisionError when items is empty
+    return total / len(items)
+
+
+def apply_discount_formula(price: float, discount_expr: str) -> float:
+    # Arbitrary code execution via eval()
+    discount = eval(discount_expr)
+    return price - discount
+
+
+def build_receipt_lines(items: list) -> str:
+    receipt = ""
+    # Inefficient string concatenation in loop
+    for item in items:
+        receipt = receipt + f"{item['name']}: ${item['price']}\\n"
+    return receipt
+''',
+            "frontend_helper.js": '''export function renderUserBio(containerId, bioHtml) {
+  const el = document.getElementById(containerId);
+  // Cross-Site Scripting (XSS) vulnerability
+  el.innerHTML = bioHtml;
+}
+
+export function getNormalizedEmail(user) {
+  // Missing null/undefined check on nested properties
+  return user.profile.email.trim().toLowerCase();
+}
+
+export function filterMatchingIds(allItems, activeIds) {
+  const matched = [];
+  // O(n * m) linear scan inside loop instead of using a Set
+  for (let i = 0; i < allItems.length; i++) {
+    if (activeIds.includes(allItems[i].id)) {
+      matched.push(allItems[i]);
+    }
+  }
+  return matched;
+}
+'''
+        }
+
+        for filename, content in sample_files.items():
+            (sample_dir / filename).write_text(content, encoding="utf-8")
+
+        files = self._get_code_files(target_dir)
+        self._repos[repo_id] = target_dir
+        logger.info(f"Created sample buggy repository {repo_id} with {len(files)} files")
+
+        return RepoInfo(
+            repo_id=repo_id,
+            name="sample-buggy-app",
+            url="sample://buggy-code-demo",
+            files_count=len(files),
+            languages=self._detect_languages(files),
+        )
 
     async def create_pull_request(
         self, 
@@ -240,7 +357,7 @@ class GitHubLoader:
             if item.name.startswith("."):
                 continue
             
-            rel_path = str(item.relative_to(repo_root))
+            rel_path = item.relative_to(repo_root).as_posix()
             
             if item.is_dir():
                 if self.file_filter.should_include_dir(item):

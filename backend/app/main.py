@@ -18,6 +18,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -31,8 +32,14 @@ print("\n--- Registered Routes ---")
 for route in app.routes:
     methods = getattr(route, "methods", "GET")
     print(f"{methods} {route.path}")
+print("GROQ_API_KEY configured:", bool(settings.GROQ_API_KEY or os.getenv("GROQ_API_KEY")))
 print("GITHUB_TOKEN configured:", bool(os.getenv("GITHUB_TOKEN")))
 print("------------------------\n")
+
+
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "LuminaReview API", "docs": "/docs"}
 
 
 @app.get("/health")

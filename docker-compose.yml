@@ -6,17 +6,13 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     ports:
-      - "8000:8000"
+      - "7860:7860"
     environment:
-      - OLLAMA_HOST=http://ollama:11434
-      - CHROMA_HOST=chromadb
-      - CHROMA_PORT=8000
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-llama-3.3-70b-versatile}
     volumes:
       - ./backend/app:/app
       - ./backend/data:/data
-    depends_on:
-      - chromadb
-      - ollama
 
   frontend:
     build:
@@ -24,24 +20,9 @@ services:
       dockerfile: Dockerfile
     ports:
       - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:7860/api
     volumes:
       - ./frontend/src:/app/src
     depends_on:
       - backend
-
-  chromadb:
-    image: chromadb/chroma:latest
-    ports:
-      - "8001:8000"
-    volumes:
-      - chroma_data:/chroma/chroma
-
-  ollama:
-    image: ollama/ollama:latest
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama_data:/root/.ollama
-
-volumes:
-  ollama_data:

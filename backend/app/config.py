@@ -1,20 +1,21 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Optional
 
 
 class Settings(BaseSettings):
     # API Settings
     API_HOST: str = "0.0.0.0"
-    API_PORT: int = 8000
-    DEBUG: bool = True
+    API_PORT: int = 7860
+    DEBUG: bool = False
     
     # CORS
     CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    CORS_ORIGIN_REGEX: Optional[str] = r"https://.*\.vercel\.app"
     
-    # Ollama / LLM
-    OLLAMA_HOST: str = "http://127.0.0.1:11434"
-    LLM_MODEL: str = "llama3"
-    EMBEDDING_MODEL: str = "nomic-embed-text"
+    # Groq LLM
+    GROQ_API_KEY: str = ""
+    LLM_MODEL: str = "llama-3.3-70b-versatile"
+    EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     LLM_CONTEXT_WINDOW: int = 4096
     LLM_TEMPERATURE: float = 0.2
     

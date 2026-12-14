@@ -198,15 +198,17 @@ class ReviewManager:
                 
                 if not llm_available or not embed_available:
                     missing = []
-                    if not llm_available: missing.append(f"LLM model ({settings.LLM_MODEL})")
+                    if not llm_available: missing.append(f"Groq LLM ({settings.LLM_MODEL})")
                     if not embed_available: missing.append(f"Embedding model ({settings.EMBEDDING_MODEL})")
                     
-                    error_msg = f"Ollama service unavailable or missing models: {', '.join(missing)}. " \
-                               f"Ensure Ollama is running at {settings.OLLAMA_HOST} and models are pulled."
+                    error_msg = (
+                        f"AI service unavailable: {', '.join(missing)}. "
+                        "Ensure GROQ_API_KEY is configured in your environment or Space secrets."
+                    )
                     
                     logger.error(error_msg)
                     if progress_callback:
-                        progress_callback(5, "Error: Ollama or models unavailable")
+                        progress_callback(5, "Error: Groq API key missing or unavailable")
                     
                     # Update status to failed
                     self.review_status[review_id].status = "failed"

@@ -1,32 +1,51 @@
 import { useState } from 'react'
-import { Github, Loader2, ArrowRight } from 'lucide-react'
+import { Github, Loader2, ArrowRight, Bug } from 'lucide-react'
 import { Button } from './ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { uploadGitHubRepo } from '@/api/reviewApi'
+import { uploadGitHubRepo, loadSampleRepo } from '@/api/reviewApi'
 
 interface RepoUploaderProps {
-  onRepoUploaded: (repoId: string, repoName: string) => void
+  onRepoUploaded: (repoId: string, repoName: string) => Promise<void> | void
 }
 
 export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
   const [url, setUrl] = useState('')
   const [loading, setLoading] = useState(false)
+  const [sampleLoading, setSampleLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const isBusy = loading || sampleLoading
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!url.trim()) return
+    if (!url.trim() || isBusy) return
 
     setLoading(true)
     setError(null)
 
     try {
       const repoInfo = await uploadGitHubRepo(url)
-      onRepoUploaded(repoInfo.repo_id, repoInfo.name)
+      await onRepoUploaded(repoInfo.repo_id, repoInfo.name)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to upload repository')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleLoadSample = async () => {
+    if (isBusy) return
+
+    setSampleLoading(true)
+    setError(null)
+
+    try {
+      const repoInfo = await loadSampleRepo()
+      await onRepoUploaded(repoInfo.repo_id, repoInfo.name)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load sample buggy code')
+    } finally {
+      setSampleLoading(false)
     }
   }
 
@@ -52,7 +71,7 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://github.com/username/repository"
               className="w-full pl-12 pr-4 py-4 bg-secondary/50 border-none rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-1 focus:ring-accent transition-all font-sans text-lg"
-              disabled={loading}
+              disabled={isBusy}
             />
           </div>
           
@@ -64,7 +83,7 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
           
           <Button 
             type="submit" 
-            disabled={loading || !url.trim()} 
+            disabled={isBusy || !url.trim()} 
             className="w-full py-6 text-lg font-medium tracking-wide transition-all hover:translate-y-[-1px] active:translate-y-[0px] shadow-lg hover:shadow-accent/20"
           >
             {loading ? (
@@ -76,6 +95,34 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
               <>
                 Analyze Codebase
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </>
+            )}
+          </Button>
+
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-border/50" />
+            <span className="mx-3 text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+              or try instant demo
+            </span>
+            <div className="flex-grow border-t border-border/50" />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleLoadSample}
+            disabled={isBusy}
+            className="w-full py-5 text-base font-medium border-border/60 hover:border-accent/50 hover:bg-accent/5 transition-all"
+          >
+            {sampleLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Launching Sample Review...
+              </>
+            ) : (
+              <>
+                <Bug className="mr-2 h-4 w-4 text-accent" />
+                Load Sample Buggy Code
               </>
             )}
           </Button>

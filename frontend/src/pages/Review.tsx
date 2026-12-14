@@ -71,8 +71,7 @@ export default function Review() {
   }
 
   const handleFindingClick = (finding: ReviewFinding) => {
-    setSelectedFile(finding.file_path)
-    setActiveTab('code')
+    void handleFileSelect(finding.file_path)
   }
 
   const handleToggleFinding = (id: string) => {
@@ -357,7 +356,7 @@ export default function Review() {
                         <div className="flex-grow">
                           <CodeViewer
                             code={fileContent}
-                            language="python"
+                            language={selectedFile || 'python'}
                             findings={getFileFindings(selectedFile)}
                           />
                         </div>

@@ -120,19 +120,35 @@ class BaseAgent(ABC):
     ) -> List[AgentFinding]:
         """Convert parsed JSON data into AgentFinding objects"""
         findings = []
+        valid_severities = {"critical", "high", "medium", "low", "info"}
         
         for f in data.get("findings", []):
+            if not isinstance(f, dict):
+                continue
+
+            severity = str(f.get("severity") or "info").lower()
+            if severity not in valid_severities:
+                severity = "info"
+
+            start_line = f.get("start_line")
+            if not isinstance(start_line, int):
+                start_line = chunk.start_line
+
+            end_line = f.get("end_line")
+            if not isinstance(end_line, int):
+                end_line = start_line
+
             findings.append(AgentFinding(
                 agent_name=self.name,
-                severity=f.get("severity", "info"),
-                category=f.get("category", "General"),
-                title=f.get("title", "Untitled"),
-                description=f.get("description", ""),
+                severity=severity,
+                category=str(f.get("category") or "General"),
+                title=str(f.get("title") or "Untitled"),
+                description=str(f.get("description") or ""),
                 file_path=chunk.file_path,
-                start_line=f.get("start_line", chunk.start_line),
-                end_line=f.get("end_line", chunk.end_line),
-                suggestion=f.get("suggestion", ""),
-                code_snippet=f.get("code_snippet", "")
+                start_line=start_line,
+                end_line=end_line,
+                suggestion=str(f.get("suggestion") or ""),
+                code_snippet=str(f.get("code_snippet") or "")
             ))
         
         return findings
