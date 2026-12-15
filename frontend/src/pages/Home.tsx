@@ -19,18 +19,18 @@ export default function Home() {
   const features = [
     {
       icon: <Code2 className="h-5 w-5" />,
-      title: 'Architectural Analysis',
-      description: 'Sophisticated evaluation of code structure, design patterns, and systemic logic.'
+      title: 'Bug Hunter',
+      description: 'Sniffs out logic fails, weird edge cases, and messy code before prod explodes.'
     },
     {
       icon: <Shield className="h-5 w-5" />,
-      title: 'Security Assurance',
-      description: 'Rigorous detection of vulnerabilities and adherence to security best practices.'
+      title: 'Security Check',
+      description: 'Catches leaked keys, SQL injection, and sketchy patterns trying to wreck your app.'
     },
     {
       icon: <Zap className="h-5 w-5" />,
-      title: 'Performance Insight',
-      description: 'Precise identification of bottlenecks and elegant optimization strategies.'
+      title: 'Speed Boost',
+      description: 'Spots slow loops and bottlenecks so your app runs smooth instead of lagging.'
     }
   ]
 
@@ -42,15 +42,15 @@ export default function Home() {
           <div className="text-center mb-16 animate-fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-secondary/50 border border-border/50 text-muted-foreground text-[10px] font-bold tracking-[0.2em] uppercase mb-10 shadow-sm transition-all hover:border-accent/30">
               <Github className="h-3.5 w-3.5" />
-              <span>The Gold Standard in AI Review</span>
+              <span>AI Code Squad • Fast & Free</span>
             </div>
             
             <h1 className="text-6xl md:text-8xl font-serif mb-8 tracking-tighter leading-[1.1] text-foreground">
-              Lumina<span className="text-accent italic">Review</span>
+              Code <span className="text-accent italic">Reviewer</span>
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-sans font-light leading-relaxed tracking-wide mb-12">
-              Elevating the art of code quality through sophisticated AI-driven architectural analysis.
+              Drop a GitHub repo and let our AI agents catch bugs, security leaks, and slow code — zero judgment, instant fixes.
             </p>
 
             {/* Upload Section */}

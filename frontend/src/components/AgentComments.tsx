@@ -31,9 +31,9 @@ export default function AgentComments({
         <div className="w-16 h-16 rounded-full bg-accent/5 flex items-center justify-center text-accent mx-auto mb-6">
           <MessageSquare className="h-6 w-6 stroke-[1.5px]" />
         </div>
-        <h3 className="text-xl font-serif font-bold mb-2">Pristine Architecture</h3>
+        <h3 className="text-xl font-serif font-bold mb-2">Clean Code! No Cap.</h3>
         <p className="text-muted-foreground font-sans font-light max-w-xs mx-auto text-sm">
-          Our analysis has concluded with no observations. The integrity of this codebase is exceptional.
+          Zero bugs, leaks, or slow spots found. Honestly, your codebase is looking super solid.
         </p>
       </div>
     )
@@ -102,7 +102,7 @@ export default function AgentComments({
                           <div className="flex gap-4 bg-accent/[0.03] p-5 rounded-sm border border-accent/10">
                             <Lightbulb className="h-5 w-5 text-accent flex-shrink-0 stroke-[1.5px]" />
                             <div className="space-y-1.5">
-                              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-accent">Strategic Recommendation</p>
+                              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-accent">How to Fix It</p>
                               <p className="text-sm text-foreground/80 leading-relaxed font-sans font-light italic">
                                 "{finding.suggestion}"
                               </p>
@@ -112,7 +112,7 @@ export default function AgentComments({
                         
                         {finding.code_snippet && (
                           <div className="space-y-2">
-                            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 px-1">Implementation Context</p>
+                            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 px-1">Code Snippet</p>
                             <pre className="text-xs bg-[#0a0a0b] text-gray-400 p-5 rounded-sm overflow-x-auto font-mono leading-relaxed border border-white/5 shadow-inner">
                               <code>{finding.code_snippet}</code>
                             </pre>

@@ -154,9 +154,9 @@ export default function Review() {
             </div>
           </div>
           <div className="space-y-4">
-            <h1 className="text-4xl font-serif tracking-tight text-foreground">Analyzing Integrity</h1>
+            <h1 className="text-4xl font-serif tracking-tight text-foreground">Cooking Up Your Review</h1>
             <p className="text-muted-foreground font-sans font-light leading-relaxed max-w-sm mx-auto">
-              Our autonomous agents are meticulously evaluating your architectural patterns and systemic logic.
+              Our AI squad is scanning your files, hunting down bugs, and checking for sketchy security stuff.
             </p>
           </div>
           <div className="space-y-4">
@@ -167,7 +167,7 @@ export default function Review() {
               />
             </div>
             <div className="flex justify-between text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">
-              <span className="truncate max-w-[250px]">{message || "Analysis in progress"}</span>
+              <span className="truncate max-w-[250px]">{message || "Scanning your code..."}</span>
               <span className="text-accent">{progress}%</span>
             </div>
           </div>
@@ -185,15 +185,15 @@ export default function Review() {
             <div className="mx-auto w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center text-destructive mb-4">
               <AlertCircle className="h-8 w-8" />
             </div>
-            <CardTitle className="text-2xl font-serif">Review Encountered an Error</CardTitle>
+            <CardTitle className="text-2xl font-serif">Welp, Something Broke</CardTitle>
             <CardDescription className="text-base pt-2">
-              {statusError || 'An unexpected issue occurred during the analysis phase.'}
+              {statusError || 'Something went sideways while scanning your repo.'}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex justify-center pt-4">
             <Link to="/">
               <Button variant="outline" className="px-8">
-                Return to Safety
+                Go Back Home
               </Button>
             </Link>
           </CardContent>
@@ -217,10 +217,10 @@ export default function Review() {
             <div className="h-6 w-[1px] bg-border/40 hidden sm:block"></div>
             <div>
               <h1 className="text-xl font-serif font-bold tracking-tight text-foreground flex items-center gap-2">
-                Intelligence Report
-                <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-accent bg-accent/10 px-2 py-0.5 rounded-sm">Verified</span>
+                Code Reviewer
+                <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-accent bg-accent/10 px-2 py-0.5 rounded-sm">AI Report</span>
               </h1>
-              <p className="text-[9px] font-sans font-bold text-muted-foreground tracking-[0.2em] uppercase mt-1">Ref: {reviewId?.substring(0, 8)}</p>
+              <p className="text-[9px] font-sans font-bold text-muted-foreground tracking-[0.2em] uppercase mt-1">Review #{reviewId?.substring(0, 8)}</p>
             </div>
           </div>
           
@@ -228,7 +228,7 @@ export default function Review() {
             <div className="flex items-center gap-10">
               <div className="hidden md:flex items-center gap-10">
                 <div className="text-center">
-                  <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-[0.2em] mb-1">Total Observations</p>
+                  <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-[0.2em] mb-1">Issues Found</p>
                   <p className="font-serif font-bold text-2xl leading-none text-foreground">{results.total_findings}</p>
                 </div>
                 <div className="h-10 w-[1px] bg-border/40"></div>
@@ -252,7 +252,7 @@ export default function Review() {
                 </div>
               </div>
               <Button size="sm" className="bg-primary text-primary-foreground shadow-premium px-6 h-9 rounded-sm font-semibold text-xs tracking-wide">
-                Export Analysis
+                Export Report
               </Button>
             </div>
           )}
@@ -267,7 +267,7 @@ export default function Review() {
             <div className="lg:col-span-3 space-y-6 lg:sticky lg:top-24">
               <Card className="border-none shadow-sm overflow-hidden bg-card/80">
                 <CardHeader className="pb-3 border-b border-border/40">
-                  <CardTitle className="text-xs uppercase tracking-widest text-muted-foreground">Exploration</CardTitle>
+                  <CardTitle className="text-xs uppercase tracking-widest text-muted-foreground">Repo Files</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                   <FileTree
@@ -281,7 +281,7 @@ export default function Review() {
               {/* Summary Stats Card */}
               <Card className="border-none shadow-sm bg-accent/5 overflow-hidden">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-xs uppercase tracking-widest text-accent/80">Health Overview</CardTitle>
+                  <CardTitle className="text-xs uppercase tracking-widest text-accent/80">Vibe Check</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-2">
                   <div className="grid grid-cols-2 gap-4">
@@ -290,8 +290,8 @@ export default function Review() {
                       <p className="text-xl font-serif font-bold">94%</p>
                     </div>
                     <div className="p-3 bg-card/80 rounded-lg border border-accent/10 shadow-sm">
-                      <p className="text-[10px] text-muted-foreground uppercase mb-1">Stability</p>
-                      <p className="text-xl font-serif font-bold">High</p>
+                      <p className="text-[10px] text-muted-foreground uppercase mb-1">Status</p>
+                      <p className="text-xl font-serif font-bold">Done</p>
                     </div>
                   </div>
                 </CardContent>
@@ -308,21 +308,21 @@ export default function Review() {
                       className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-3 text-sm font-medium transition-all"
                     >
                       <LayoutGrid className="h-4 w-4 mr-2" />
-                      Detailed Findings
+                      All Findings
                     </TabsTrigger>
                     <TabsTrigger 
                       value="code" 
                       className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-3 text-sm font-medium transition-all"
                     >
                       <FileCode className="h-4 w-4 mr-2" />
-                      Source Explorer
+                      Code Explorer
                     </TabsTrigger>
                     <TabsTrigger 
                       value="summary" 
                       className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 py-3 text-sm font-medium transition-all"
                     >
                       <ScrollText className="h-4 w-4 mr-2" />
-                      Executive Summary
+                      Quick Summary
                     </TabsTrigger>
                   </TabsList>
                 </div>
@@ -364,7 +364,7 @@ export default function Review() {
                     ) : (
                       <div className="flex flex-col items-center justify-center h-[600px] text-gray-500 space-y-4">
                         <FileCode className="h-16 w-16 opacity-20" />
-                        <p className="font-serif italic text-lg opacity-40">Select a component for inspection</p>
+                        <p className="font-serif italic text-lg opacity-40">Pick a file on the left to check it out</p>
                       </div>
                     )}
                   </Card>
@@ -374,7 +374,7 @@ export default function Review() {
                   <div className="grid md:grid-cols-2 gap-8">
                     <Card className="border-none shadow-sm bg-card/80">
                       <CardHeader>
-                        <CardTitle className="font-serif">Severity Distribution</CardTitle>
+                        <CardTitle className="font-serif">Issue Breakdown</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-6 py-4">
@@ -404,7 +404,7 @@ export default function Review() {
 
                     <Card className="border-none shadow-sm bg-card/50 backdrop-blur-sm">
                       <CardHeader>
-                        <CardTitle className="font-serif">Agent Contributions</CardTitle>
+                        <CardTitle className="font-serif">The AI Squad</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-8 py-4">
@@ -413,8 +413,8 @@ export default function Review() {
                               <Shield className="h-5 w-5" />
                             </div>
                             <div className="flex-grow">
-                              <p className="text-sm font-bold">Security Agent</p>
-                              <p className="text-xs text-muted-foreground">Scanning for OWASP vulnerabilities</p>
+                              <p className="text-sm font-bold">Security Bot</p>
+                              <p className="text-xs text-muted-foreground">Hunting for leaks, injections & sketchy auth</p>
                             </div>
                             <CheckCircle2 className="h-5 w-5 text-green-500" />
                           </div>
@@ -423,8 +423,8 @@ export default function Review() {
                               <Code2 className="h-5 w-5" />
                             </div>
                             <div className="flex-grow">
-                              <p className="text-sm font-bold">Architect Agent</p>
-                              <p className="text-xs text-muted-foreground">Analyzing patterns and structure</p>
+                              <p className="text-sm font-bold">Bug Hunter</p>
+                              <p className="text-xs text-muted-foreground">Checking logic, edge cases & messy code</p>
                             </div>
                             <CheckCircle2 className="h-5 w-5 text-green-500" />
                           </div>
@@ -433,8 +433,8 @@ export default function Review() {
                               <Zap className="h-5 w-5" />
                             </div>
                             <div className="flex-grow">
-                              <p className="text-sm font-bold">Performance Agent</p>
-                              <p className="text-xs text-muted-foreground">Optimizing runtime efficiency</p>
+                              <p className="text-sm font-bold">Speed Bot</p>
+                              <p className="text-xs text-muted-foreground">Spotting slow loops & laggy bottlenecks</p>
                             </div>
                             <CheckCircle2 className="h-5 w-5 text-green-500" />
                           </div>
@@ -454,8 +454,8 @@ export default function Review() {
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] animate-in slide-in-from-bottom-8 duration-300">
           <div className="bg-primary text-primary-foreground px-6 py-4 rounded-full shadow-2xl border border-white/10 flex items-center gap-6 backdrop-blur-md">
             <div className="flex flex-col">
-              <span className="text-xs font-bold uppercase tracking-widest opacity-70">Smart Patch Mode</span>
-              <span className="text-sm font-medium">{selectedFindingIds.length} findings selected</span>
+              <span className="text-xs font-bold uppercase tracking-widest opacity-70">Auto-Fix Mode</span>
+              <span className="text-sm font-medium">{selectedFindingIds.length} selected</span>
             </div>
             <div className="h-8 w-[1px] bg-white/20"></div>
             <Button 
@@ -466,12 +466,12 @@ export default function Review() {
               {isGeneratingPatch ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Generating...
+                  Cooking Fix...
                 </>
               ) : (
                 <>
                   <Wand2 className="mr-2 h-4 w-4" />
-                  Generate Fix Patch
+                  Generate Fix
                 </>
               )}
             </Button>
@@ -491,9 +491,9 @@ export default function Review() {
           <Card className="w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl border-white/10 bg-[#0d0d0d]">
             <CardHeader className="border-b border-white/5 py-4 flex flex-row items-center justify-between">
               <div>
-                <CardTitle className="text-xl font-serif text-white">Review Suggested Fixes</CardTitle>
+                <CardTitle className="text-xl font-serif text-white">Peep the Suggested Fixes</CardTitle>
                 <CardDescription className="text-gray-400">
-                  Verify the generated patches before applying them to your codebase.
+                  Make sure these AI fixes actually slap before applying them to your code.
                 </CardDescription>
               </div>
               <Button 
@@ -529,7 +529,7 @@ export default function Review() {
                       <div className="space-y-3 flex flex-col">
                         <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-red-500/50"></span>
-                          Original Implementation
+                          Before
                         </h4>
                         <div className="flex-grow bg-[#1e1e1e] rounded-lg border border-white/5 p-4 font-mono text-sm overflow-auto text-gray-400 opacity-60">
                           <pre><code>{patch.original}</code></pre>
@@ -538,7 +538,7 @@ export default function Review() {
                       <div className="space-y-3 flex flex-col">
                         <h4 className="text-[10px] font-bold uppercase tracking-widest text-accent flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                          Proposed Patch
+                          After (AI Fix)
                         </h4>
                         <DiffViewer 
                           lineDiff={patch.line_diff} 
@@ -567,11 +567,11 @@ export default function Review() {
                   <div className="flex items-center gap-4 text-xs text-gray-500">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-green-500"></span>
-                      <span>Safety: High</span>
+                      <span>Vibe: Safe</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                      <span>Verified Agent Output</span>
+                      <span>AI Generated</span>
                     </div>
                   </div>
                 )}
@@ -585,7 +585,7 @@ export default function Review() {
                   }}
                   className="text-gray-400 hover:text-white hover:bg-white/5 px-6"
                 >
-                  Reject Fixes
+                  Nah, Skip
                 </Button>
                 
                 <Button 

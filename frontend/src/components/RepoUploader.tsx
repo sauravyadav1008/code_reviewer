@@ -53,10 +53,10 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
     <Card className="border-none shadow-2xl bg-card overflow-hidden">
       <CardHeader className="pb-4">
         <CardTitle className="font-serif text-2xl">
-          Repository Analysis
+          Drop Your Repo
         </CardTitle>
         <CardDescription className="font-sans text-base">
-          Provide your GitHub URL to initiate an architectural review.
+          Paste a GitHub link and let the AI squad cook.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -89,11 +89,11 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
             {loading ? (
               <>
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Processing Repository...
+                Grabbing Repo...
               </>
             ) : (
               <>
-                Analyze Codebase
+                Review My Code
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </>
             )}
@@ -102,7 +102,7 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
           <div className="relative flex items-center py-1">
             <div className="flex-grow border-t border-border/50" />
             <span className="mx-3 text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
-              or try instant demo
+              or test drive with fake bugs
             </span>
             <div className="flex-grow border-t border-border/50" />
           </div>
@@ -112,12 +112,12 @@ export default function RepoUploader({ onRepoUploaded }: RepoUploaderProps) {
             variant="outline"
             onClick={handleLoadSample}
             disabled={isBusy}
-            className="w-full py-5 text-base font-medium border-border/60 hover:border-accent/50 hover:bg-accent/5 transition-all"
+            className="w-full py-5 text-base font-medium bg-secondary/60 text-foreground border border-border/80 hover:bg-accent/15 hover:text-foreground hover:border-accent transition-all"
           >
             {sampleLoading ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Launching Sample Review...
+                <Loader2 className="mr-2 h-4 w-4 animate-spin text-accent" />
+                Spinning Up Buggy Demo...
               </>
             ) : (
               <>

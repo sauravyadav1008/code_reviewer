@@ -13,7 +13,7 @@ export const TopNav: React.FC = () => {
             <Github className="h-5 w-5 stroke-[1.5px]" />
           </div>
           <span className="font-serif text-xl tracking-tight font-bold text-foreground">
-            Lumina<span className="text-accent italic">Review</span>
+            Code <span className="text-accent italic">Reviewer</span>
           </span>
         </Link>
 
