@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 from agents.base_agent import BaseAgent
 from schemas.review import ReviewFinding
@@ -17,9 +18,9 @@ class PatchGeneratorAgent:
     
     def _load_prompt(self):
         """Load the system prompt from file"""
+        prompt_path = Path(__file__).resolve().parent.parent / "prompts" / self.prompt_file
         try:
-            with open(f"prompts/{self.prompt_file}", "r") as f:
-                self.system_prompt = f.read()
+            self.system_prompt = prompt_path.read_text(encoding="utf-8")
         except FileNotFoundError:
             logger.warning(f"Prompt file not found: {self.prompt_file}")
             self.system_prompt = "You are an expert coder. Fix the following issue in the code snippet."

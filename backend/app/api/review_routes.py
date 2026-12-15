@@ -1,7 +1,15 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks
 from typing import Dict, Any
 
-from schemas.review import ReviewRequest, ReviewResponse, ReviewStatus, PatchRequest
+from schemas.review import (
+    ReviewRequest,
+    ReviewResponse,
+    ReviewStatus,
+    PatchRequest,
+    PatchResponse,
+    ApplyPatchesRequest,
+    PushRequest,
+)
 from orchestrator.review_manager import review_manager
 from utils.logger import logger
 
