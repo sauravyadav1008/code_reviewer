@@ -9,7 +9,11 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     
     # CORS
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://code-reviewer-six-lovat.vercel.app",
+    ]
     CORS_ORIGIN_REGEX: Optional[str] = r"https://.*\.vercel\.app"
     
     # Groq LLM
@@ -30,6 +34,8 @@ class Settings(BaseSettings):
     # GitHub
     GITHUB_TOKEN: str = ""
     GITHUB_USERNAME: str = ""
+    GITHUB_CLIENT_ID: str = ""
+    GITHUB_CLIENT_SECRET: str = ""
     
     # Agent Settings
     MAX_CHUNKS_PER_REVIEW: int = 20

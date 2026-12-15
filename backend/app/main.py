@@ -7,6 +7,7 @@ load_dotenv()
 
 from api.review_routes import router as review_router
 from api.repo_routes import router as repo_router
+from api.auth_routes import router as auth_router
 from config import settings
 
 app = FastAPI(
@@ -26,6 +27,7 @@ app.add_middleware(
 
 app.include_router(review_router, prefix="/api", tags=["review"])
 app.include_router(repo_router, prefix="/api", tags=["repo"])
+app.include_router(auth_router, prefix="/api", tags=["auth"])
 
 # Debug: Print all registered routes
 print("\n--- Registered Routes ---")

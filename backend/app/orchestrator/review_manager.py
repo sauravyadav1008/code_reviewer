@@ -597,7 +597,10 @@ class ReviewManager:
         self,
         review_id: str,
         title: Optional[str] = None,
-        body: Optional[str] = None
+        body: Optional[str] = None,
+        github_token: Optional[str] = None,
+        github_username: Optional[str] = None,
+        github_email: Optional[str] = None,
     ) -> str:
         """Push applied changes to GitHub and create a PR"""
         results = self.get_review_results(review_id)
@@ -611,8 +614,11 @@ class ReviewManager:
         pr_url = await self.github_loader.create_pull_request(
             repo_id=repo_id,
             repo_url=repo_url,
-            title=title or "Apply AI fixes from Zencoder",
-            body=body or "This PR applies fixes suggested during the AI code review."
+            title=title or "Apply AI fixes from Code Reviewer",
+            body=body or "This PR applies fixes suggested during the AI code review.",
+            github_token=github_token,
+            github_username=github_username,
+            github_email=github_email,
         )
         
         return pr_url

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { Code2, Shield, Zap, Github } from 'lucide-react'
 import RepoUploader from '@/components/RepoUploader'
+import GitHubAuthButton from '@/components/GitHubAuthButton'
 import { startReview } from '@/api/reviewApi'
 
 export default function Home() {
@@ -36,7 +37,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-background">
-      <main className="flex-grow flex items-center justify-center relative z-10 py-20">
+      <div className="w-full px-6 pt-5 flex justify-end relative z-20">
+        <GitHubAuthButton compact />
+      </div>
+      <main className="flex-grow flex items-center justify-center relative z-10 py-14">
         <div className="container mx-auto px-6 max-w-6xl">
           {/* Hero Section */}
           <div className="text-center mb-16 animate-fade-in">

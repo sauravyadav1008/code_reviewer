@@ -12,10 +12,12 @@ import { useReviewStatus } from '@/hooks/useReviewStatus'
 import { getReviewResults, getRepoFiles, getFileContent, generatePatch, applyPatches, pushToGitHub } from '@/api/reviewApi'
 import type { ReviewResponse, ReviewFinding, FileNode, PatchResponse } from '@/types/review'
 import DiffViewer from '@/components/DiffViewer'
+import GitHubAuthButton, { useGitHubAuth } from '@/components/GitHubAuthButton'
 import { ExternalLink, Github } from 'lucide-react'
 
 export default function Review() {
   const { reviewId } = useParams<{ reviewId: string }>()
+  const githubAuth = useGitHubAuth()
   const { status, progress, message, error: statusError } = useReviewStatus(reviewId!)
   const [results, setResults] = useState<ReviewResponse | null>(null)
   const [selectedFile, setSelectedFile] = useState<string | null>(null)
@@ -251,9 +253,12 @@ export default function Review() {
                   )}
                 </div>
               </div>
-              <Button size="sm" className="bg-primary text-primary-foreground shadow-premium px-6 h-9 rounded-sm font-semibold text-xs tracking-wide">
-                Export Report
-              </Button>
+              <div className="flex items-center gap-3">
+                <GitHubAuthButton compact />
+                <Button size="sm" className="bg-primary text-primary-foreground shadow-premium px-6 h-9 rounded-sm font-semibold text-xs tracking-wide">
+                  Export Report
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -601,23 +606,31 @@ export default function Review() {
                   ) : 'Apply Locally'}
                 </Button>
 
-                <Button 
-                  onClick={handlePushToGitHub}
-                  disabled={isPushing || !!prUrl}
-                  className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 font-bold shadow-lg shadow-accent/20"
-                >
-                  {isPushing ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Pushing...
-                    </>
-                  ) : (
-                    <>
-                      <Github className="mr-2 h-4 w-4" />
-                      Push to GitHub
-                    </>
-                  )}
-                </Button>
+                {githubAuth ? (
+                  <Button 
+                    onClick={handlePushToGitHub}
+                    disabled={isPushing || !!prUrl || results?.repo_url?.startsWith('sample://')}
+                    title={results?.repo_url?.startsWith('sample://') ? 'Analyze a real GitHub repo to push PRs' : undefined}
+                    className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 font-bold shadow-lg shadow-accent/20"
+                  >
+                    {isPushing ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Pushing...
+                      </>
+                    ) : (
+                      <>
+                        <Github className="mr-2 h-4 w-4" />
+                        Push as @{githubAuth.user.login}
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  <GitHubAuthButton
+                    label="Sign in with GitHub to Push"
+                    className="bg-accent text-accent-foreground border-accent hover:bg-accent/90 hover:text-accent-foreground px-6 font-bold"
+                  />
+                )}
               </div>
             </div>
           </Card>

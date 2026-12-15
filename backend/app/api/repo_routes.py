@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File
-from typing import Dict, Any
+from fastapi import APIRouter, HTTPException, UploadFile, File, Header
+from typing import Dict, Any, Optional
 
 from schemas.repo import RepoInput, RepoInfo
 from loaders.github_loader import github_loader
@@ -9,10 +9,18 @@ router = APIRouter()
 
 
 @router.post("/repo/github", response_model=RepoInfo)
-async def upload_github_repo(repo_input: RepoInput):
+async def upload_github_repo(
+    repo_input: RepoInput,
+    x_github_token: Optional[str] = Header(default=None, alias="X-GitHub-Token"),
+    x_github_username: Optional[str] = Header(default=None, alias="X-GitHub-Username"),
+):
     """Clone and index a GitHub repository"""
     try:
-        repo_info = await github_loader.clone_repo(repo_input.url)
+        repo_info = await github_loader.clone_repo(
+            repo_input.url,
+            github_token=x_github_token,
+            github_username=x_github_username,
+        )
         return repo_info
     except Exception as e:
         logger.error(f"Failed to clone repo: {e}")

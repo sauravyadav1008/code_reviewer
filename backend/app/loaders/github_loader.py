@@ -6,7 +6,7 @@ import asyncio
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-from git import Repo
+from git import Repo, Actor
 from config import settings
 from schemas.repo import RepoInfo
 from loaders.file_filter import FileFilter
@@ -33,9 +33,15 @@ class GitHubLoader:
                 self._repos[item.name] = item
                 logger.info(f"Recovered repository: {item.name}")
     
-    def _get_auth_url(self, url: str) -> str:
+    def _get_auth_url(
+        self,
+        url: str,
+        token: Optional[str] = None,
+        username: Optional[str] = None,
+    ) -> str:
         """Helper to format authenticated GitHub URL correctly, stripping existing credentials"""
-        if not settings.GITHUB_TOKEN:
+        effective_token = token or settings.GITHUB_TOKEN
+        if not effective_token:
             return url
             
         # 1. Remove protocol
@@ -53,9 +59,9 @@ class GitHubLoader:
             clean_url = f"{clean_url}.git"
             
         # 5. Inject credentials (username:token)
-        # Use 'git' as default username if not provided
-        username = settings.GITHUB_USERNAME or "git"
-        auth = f"{username}:{settings.GITHUB_TOKEN}"
+        # Use 'x-access-token' as default username for OAuth/PAT tokens
+        effective_user = username or settings.GITHUB_USERNAME or "x-access-token"
+        auth = f"{effective_user}:{effective_token}"
             
         return f"https://{auth}@{clean_url}"
 
@@ -75,20 +81,25 @@ class GitHubLoader:
                 return url.split("@")[0].split("://")[0] + "://***@" + url.split("@")[-1]
         return url
 
-    async def clone_repo(self, url: str) -> RepoInfo:
+    async def clone_repo(
+        self,
+        url: str,
+        github_token: Optional[str] = None,
+        github_username: Optional[str] = None,
+    ) -> RepoInfo:
         """Clone a GitHub repository"""
         repo_id = str(uuid.uuid4())[:8]
         target_dir = self.clone_dir / repo_id
+        effective_token = github_token or settings.GITHUB_TOKEN
         
         try:
             masked_url = self._mask_url(url)
             logger.info(f"Cloning {masked_url} to {target_dir}")
             
             # Clone the repository
-            auth_url = self._get_auth_url(url)
+            auth_url = self._get_auth_url(url, token=github_token, username=github_username)
             
             # Use asyncio.to_thread to avoid blocking the event loop with synchronous git clone
-            import asyncio
             repo = await asyncio.to_thread(Repo.clone_from, auth_url, target_dir, depth=1)
             
             # Get file list
@@ -105,8 +116,8 @@ class GitHubLoader:
             )
         except Exception as e:
             error_msg = str(e)
-            if settings.GITHUB_TOKEN:
-                error_msg = error_msg.replace(settings.GITHUB_TOKEN, "***")
+            if effective_token:
+                error_msg = error_msg.replace(effective_token, "***")
             logger.error(f"Clone failed: {error_msg}")
             if target_dir.exists():
                 shutil.rmtree(target_dir)
@@ -271,46 +282,56 @@ export function filterMatchingIds(allItems, activeIds) {
         repo_url: str,
         title: str,
         body: str,
-        base_branch: str = "main"
+        base_branch: Optional[str] = None,
+        github_token: Optional[str] = None,
+        github_username: Optional[str] = None,
+        github_email: Optional[str] = None,
     ) -> str:
         """Create a new branch, push changes, and open a PR"""
         if repo_id not in self._repos:
             raise ValueError(f"Repository {repo_id} not found")
-            
-        if not settings.GITHUB_TOKEN:
-            raise ValueError("GITHUB_TOKEN is not configured")
+
+        effective_token = github_token or settings.GITHUB_TOKEN
+        if not effective_token:
+            raise ValueError("Please sign in with GitHub first to push a pull request.")
+
+        if not repo_url or repo_url.startswith("sample://") or "github.com" not in repo_url:
+            raise ValueError("Cannot push the sample demo to GitHub. Analyze a real GitHub repository URL first.")
             
         repo_dir = self._repos[repo_id]
         repo = Repo(repo_dir)
+
+        if not base_branch:
+            try:
+                base_branch = repo.active_branch.name
+            except Exception:
+                base_branch = "main"
         
         # 1. Create a unique branch name
-        branch_name = f"zencoder-fix-{uuid.uuid4().hex[:6]}"
+        branch_name = f"code-reviewer-fix-{uuid.uuid4().hex[:6]}"
         new_branch = repo.create_head(branch_name)
         new_branch.checkout()
         
-        # 2. Commit changes
+        # 2. Commit changes with explicit author identity (required in containers)
         repo.git.add(A=True)
-        repo.index.commit(title)
+        author_name = github_username or settings.GITHUB_USERNAME or "Code Reviewer"
+        author_email = github_email or f"{author_name}@users.noreply.github.com"
+        actor = Actor(author_name, author_email)
+        repo.index.commit(title, author=actor, committer=actor)
         
         # 3. Push to remote
-        auth_url = self._get_auth_url(repo_url)
+        auth_url = self._get_auth_url(repo_url, token=effective_token, username=github_username)
         masked_url = self._mask_url(auth_url)
         logger.info(f"Pushing to {masked_url}")
         
         try:
-            # Push using full URL to avoid messing with stored remote config
-            # Use asyncio.to_thread to avoid blocking
             await asyncio.to_thread(repo.git.push, auth_url, f"{branch_name}:{branch_name}")
         except Exception as e:
-            error_msg = str(e)
-            if settings.GITHUB_TOKEN:
-                error_msg = error_msg.replace(settings.GITHUB_TOKEN, "***")
+            error_msg = str(e).replace(effective_token, "***")
             logger.error(f"Push failed: {error_msg}")
             raise RuntimeError(error_msg)
         
         # 4. Create PR via GitHub API
-        # Extract owner/repo from URL
-        # e.g., https://github.com/owner/repo.git -> owner/repo
         parts = repo_url.rstrip("/").replace(".git", "").split("/")
         if len(parts) < 2:
             raise ValueError(f"Invalid repository URL: {repo_url}")
@@ -319,7 +340,7 @@ export function filterMatchingIds(allItems, activeIds) {
         api_url = f"https://api.github.com/repos/{owner_repo}/pulls"
         
         headers = {
-            "Authorization": f"token {settings.GITHUB_TOKEN}",
+            "Authorization": f"Bearer {effective_token}",
             "Accept": "application/vnd.github.v3+json"
         }
         

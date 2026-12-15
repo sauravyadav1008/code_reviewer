@@ -15,6 +15,7 @@ export interface ReviewFinding {
 export interface ReviewResponse {
   review_id: string
   repo_id: string
+  repo_url?: string
   status: string
   total_findings: number
   severity_counts: {

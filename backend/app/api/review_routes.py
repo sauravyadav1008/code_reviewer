@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
-from typing import Dict, Any
+from fastapi import APIRouter, HTTPException, BackgroundTasks, Header
+from typing import Dict, Any, Optional
 
 from schemas.review import (
     ReviewRequest,
@@ -89,17 +89,25 @@ async def apply_patches(request: ApplyPatchesRequest):
 
 
 @router.post("/review/push", response_model=Dict[str, str])
-async def push_to_github(request: PushRequest):
+async def push_to_github(
+    request: PushRequest,
+    x_github_token: Optional[str] = Header(default=None, alias="X-GitHub-Token"),
+    x_github_username: Optional[str] = Header(default=None, alias="X-GitHub-Username"),
+    x_github_email: Optional[str] = Header(default=None, alias="X-GitHub-Email"),
+):
     """Push changes to GitHub and create PR"""
     try:
         pr_url = await review_manager.push_to_github(
             request.review_id,
             request.title,
-            request.body
+            request.body,
+            github_token=x_github_token,
+            github_username=x_github_username,
+            github_email=x_github_email,
         )
         return {"pr_url": pr_url}
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Failed to push to GitHub: {e}")
         raise HTTPException(status_code=500, detail=str(e))

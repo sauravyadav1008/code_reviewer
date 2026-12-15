@@ -1,8 +1,7 @@
 import axios from 'axios'
 import type { ReviewResponse, ReviewStatus, RepoInfo, FileNode, PatchResponse } from '@/types/review'
-
-const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/+$/, '')
-const API_BASE = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`
+import type { GitHubUser } from '@/types/auth'
+import { API_BASE, getStoredGitHubAuth } from '@/lib/githubAuth'
 
 const api = axios.create({
   baseURL: API_BASE,
@@ -10,6 +9,29 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+api.interceptors.request.use((config) => {
+  const auth = getStoredGitHubAuth()
+  if (auth?.token) {
+    config.headers.set('X-GitHub-Token', auth.token)
+    config.headers.set('X-GitHub-Username', auth.user.login)
+    if (auth.user.email) {
+      config.headers.set('X-GitHub-Email', auth.user.email)
+    }
+  }
+  return config
+})
+
+export async function exchangeGitHubCode(
+  code: string,
+  redirectUri: string
+): Promise<{ access_token: string; user: GitHubUser }> {
+  const response = await api.post<{ access_token: string; user: GitHubUser }>('/auth/github/callback', {
+    code,
+    redirect_uri: redirectUri,
+  })
+  return response.data
+}
 
 export async function uploadGitHubRepo(url: string): Promise<RepoInfo> {
   const response = await api.post<RepoInfo>('/repo/github', { url })
