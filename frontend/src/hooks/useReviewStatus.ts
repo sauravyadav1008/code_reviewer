@@ -45,7 +45,7 @@ export function useReviewStatus(reviewId: string): UseReviewStatusResult {
     // Poll for status updates while processing
     if (status !== 'pending' && status !== 'processing') return
 
-    let timer: NodeJS.Timeout
+    let timer: ReturnType<typeof setTimeout>
     
     const poll = async () => {
       await fetchStatus()

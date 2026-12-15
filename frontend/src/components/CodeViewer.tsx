@@ -2,7 +2,7 @@ import React from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import type { ReviewFinding } from '@/types/review'
-import { MessageSquare, Shield, Zap, Code2 } from 'lucide-react'
+import { Shield, Zap, Code2 } from 'lucide-react'
 import SeverityBadge from './SeverityBadge'
 
 interface CodeViewerProps {
@@ -18,8 +18,6 @@ export default function CodeViewer({
   findings = [],
   highlightLines = []
 }: CodeViewerProps) {
-  const lines = code.split('\n')
-  
   // Map findings to line numbers
   const findingsByLine = new Map<number, ReviewFinding[]>()
   findings.forEach(f => {
@@ -80,7 +78,7 @@ export default function CodeViewer({
             borderRight: '1px solid rgba(255,255,255,0.05)',
             marginRight: '1rem',
           }}
-          renderer={({ rows, stylesheet, useInlineStyles }) => {
+          renderer={({ rows }) => {
             return rows.map((row, idx) => {
               const lineNumber = idx + 1
               const lineFindings = findingsByLine.get(lineNumber)
@@ -90,7 +88,7 @@ export default function CodeViewer({
                 <div 
                   key={`line-${idx}`}
                   style={{ 
-                    ...row.properties.style,
+                    ...(row.properties?.style || {}),
                     backgroundColor: isHighlighted ? 'rgba(255,255,255,0.05)' : 'transparent',
                     display: 'flex',
                   }}
@@ -107,7 +105,7 @@ export default function CodeViewer({
                     {lineNumber}
                   </span>
                   <span style={{ flexGrow: 1 }}>
-                    {row.children.map((token, key) => (
+                    {(row.children || []).map((token, key) => (
                       <span key={key} style={token.properties?.style}>
                         {token.children?.[0]?.value || ''}
                       </span>

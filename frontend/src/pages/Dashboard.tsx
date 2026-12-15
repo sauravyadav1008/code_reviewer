@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sidebar } from '../components/Sidebar';
 import { TopNav } from '../components/TopNav';
-import { ArrowUpRight, TrendingUp, Activity, Zap, Shield, Target } from 'lucide-react';
+import { ArrowUpRight, TrendingUp, Activity, Zap, Shield, Target, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface KPICardProps {

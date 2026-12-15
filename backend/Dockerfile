@@ -22,11 +22,8 @@ RUN mkdir -p /data /home/user/.cache/huggingface && \
 
 USER user
 
-# Pre-cache embedding model so cold starts on Hugging Face Spaces are fast
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
-
 COPY --chown=user:user ./app .
 
 EXPOSE 7860
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}
