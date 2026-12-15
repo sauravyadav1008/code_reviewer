@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     
     # Groq LLM
     GROQ_API_KEY: str = ""
-    LLM_MODEL: str = "llama-3.3-70b-versatile"
+    LLM_MODEL: str = "openai/gpt-oss-120b"
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     LLM_CONTEXT_WINDOW: int = 4096
     LLM_TEMPERATURE: float = 0.2

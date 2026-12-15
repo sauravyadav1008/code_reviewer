@@ -224,6 +224,9 @@ class ReviewManager:
                 chunks = await self._load_and_chunk(review_id, request, progress_callback)
                 session.chunks = chunks
                 logger.info(f"[{time.strftime('%H:%M:%S')}] Successfully created {len(chunks)} chunks from repository")
+
+                if not chunks:
+                    raise RuntimeError("No analyzable source files found in this repository.")
                 
                 if progress_callback:
                     progress_callback(25, "Preparing vector index...")
@@ -258,7 +261,7 @@ class ReviewManager:
                         results = chroma_store.query(
                             collection_name=collection_name,
                             query_embedding=query_embedding,
-                            n_results=settings.MAX_CHUNKS_PER_REVIEW
+                            n_results=min(settings.MAX_CHUNKS_PER_REVIEW, len(chunks))
                         )
                         
                         # Reconstruct CodeChunks from results

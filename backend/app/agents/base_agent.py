@@ -60,7 +60,9 @@ class BaseAgent(ABC):
         if not chunks:
             return []
 
-        # Limit concurrency to 1 to avoid overloading the laptop's CPU/GPU
+        self.stats = {"parsed": 0, "failed": 0}
+
+        # Limit concurrency to 1 to avoid rate-limit bursts
         semaphore = asyncio.Semaphore(1)
         total_chunks = len(chunks)
         completed_chunks = 0
@@ -92,6 +94,10 @@ class BaseAgent(ABC):
         logger.info(
             f"[END] {self.name}: {self.stats['parsed']} parsed, {self.stats['failed']} dropped"
         )
+
+        if self.stats["parsed"] == 0 and self.stats["failed"] > 0:
+            detail = self.llm.last_error or "All code chunks failed LLM analysis or JSON parsing."
+            raise RuntimeError(f"{self.name} failed: {detail}")
         
         return findings
     
