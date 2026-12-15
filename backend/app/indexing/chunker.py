@@ -37,9 +37,9 @@ class CodeChunker:
         logger.debug(f"File length: {len(content)} chars")
         language = self._detect_language(file_path)
         
-        # FIX 3: Dumb character-based chunking (temporary for stability)
+        # Chunk size tuned for Groq large-context models to minimize API calls
         chunks = []
-        max_chars = 1500
+        max_chars = 2500
         overlap = 200
         
         start = 0

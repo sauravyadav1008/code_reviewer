@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     
     # Groq LLM
     GROQ_API_KEY: str = ""
-    LLM_MODEL: str = "openai/gpt-oss-120b"
+    LLM_MODEL: str = "openai/gpt-oss-20b"
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     LLM_CONTEXT_WINDOW: int = 4096
     LLM_TEMPERATURE: float = 0.2
@@ -38,10 +38,10 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_SECRET: str = ""
     
     # Agent Settings
-    MAX_CHUNKS_PER_REVIEW: int = 20
-    MAX_CHUNKS_TOTAL: int = 100
+    MAX_CHUNKS_PER_REVIEW: int = 8
+    MAX_CHUNKS_TOTAL: int = 60
     MAX_FILES_PER_REVIEW: int = 30
-    CHUNK_SIZE: int = 1000
+    CHUNK_SIZE: int = 2500
     CHUNK_OVERLAP: int = 200
 
     class Config:
